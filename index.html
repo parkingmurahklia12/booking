@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Murah KLIA 1 & 2 | Selamat, Dekat & Berbaloi</title>
+    <meta name="description" content="Servis parking kereta murah berdekatan KLIA 1 & 2. Nikmati harga serendah RM8/hari, keselamatan 24 jam dan shuttle percuma ke terminal. Tempah sekarang!">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a', // Deep Blue
+                        secondary: '#22c55e', // WhatsApp Green
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            padding-bottom: 1.5rem;
+        }
+        .accordion-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        .fa-chevron-down {
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .whatsapp-float:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            color: white;
+        }
+        
+        /* Form Inputs */
+        .input-field {
+            @apply w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition bg-white;
+        }
+
+        /* Baiki kotak Tarikh & Masa memanjang di iPhone/Safari */
+        input[type="date"].input-field,
+        input[type="time"].input-field {
+            @apply h-[52px] py-0 appearance-none;
+        }
+        
+        .label-text {
+            @apply block text-sm font-bold text-gray-700 mb-2;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-white">
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-plane-departure text-primary text-2xl"></i>
+                    <span class="font-bold text-xl text-dark tracking-tight">Parking Murah<span class="text-primary">KLIA</span></span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#kelebihan" class="text-gray-600 hover:text-primary font-medium transition">Kelebihan</a>
+                    <a href="#harga" class="text-gray-600 hover:text-primary font-medium transition">Harga</a>
+                    <a href="#cara-tempah" class="text-gray-600 hover:text-primary font-medium transition">Cara Tempah</a>
+                    <a href="#testimoni" class="text-gray-600 hover:text-primary font-medium transition">Testimoni</a>
+                    <a href="#faq" class="text-gray-600 hover:text-primary font-medium transition">FAQ</a>
+                    <a href="#tempahan" class="bg-primary hover:bg-blue-800 text-white px-6 py-2.5 rounded-full font-semibold shadow-md transition transform hover:scale-105 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-lg"></i> Tempah
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-6 space-y-1 shadow-lg">
+                <a href="#kelebihan" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary rounded-md mobile-link">Kelebihan</a>
+                <a href="#harga" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary rounded-md mobile-link">Harga</a>
+                <a href="#cara-tempah" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary rounded-md mobile-link">Cara Tempah</a>
+                <a href="#testimoni" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary rounded-md mobile-link">Testimoni</a>
+                <a href="#faq" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary rounded-md mobile-link">FAQ</a>
+                <a href="#tempahan" class="mt-4 block w-full text-center bg-primary hover:bg-blue-800 text-white px-6 py-3 rounded-md font-semibold shadow-md transition mobile-link">
+                    Tempah
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg relative pt-32 pb-20 md:pt-48 md:pb-32 flex items-center min-h-[85vh]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center md:text-left flex flex-col md:flex-row items-center">
+            <div class="md:w-3/5 space-y-6 md:pr-10">
+                <div class="inline-block bg-white/20 backdrop-blur-sm text-white px-4 py-1.5 rounded-full text-sm font-semibold mb-2 border border-white/30">
+                    <i class="fa-solid fa-star text-yellow-400 mr-1"></i> Pilihan #1 Pengembara Malaysia
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
+                    Parking Murah & Selamat di <span class="text-blue-300">KLIA 1 & 2</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 md:max-w-xl font-light">
+                    Jangan bayar lebih untuk parking airport. Tinggalkan kereta anda dengan selamat, kami sediakan <strong>shuttle terus ke terminal penerbangan</strong> anda!
+                </p>
+                <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#tempahan" class="bg-primary hover:bg-blue-700 text-white px-8 py-4 rounded-full text-lg font-bold shadow-lg transition transform hover:-translate-y-1 flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-2xl"></i> Semak Kekosongan
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:w-2/5 mt-12 md:mt-0 w-full max-w-md mx-auto">
+                <div class="bg-white rounded-2xl shadow-2xl p-8 border-t-4 border-primary transform md:rotate-2 hover:rotate-0 transition duration-300">
+                    <h3 class="text-2xl font-bold text-dark mb-6 text-center">Kenapa Pilih Kami?</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4">
+                            <div class="bg-blue-100 text-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-tag"></i>
+                            </div>
+                            <p class="font-semibold text-gray-700">Harga serendah RM8/hari</p>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="bg-blue-100 text-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <p class="font-semibold text-gray-700">Keselamatan CCTV 24 Jam</p>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="bg-blue-100 text-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-van-shuttle"></i>
+                            </div>
+                            <p class="font-semibold text-gray-700">Shuttle Tersedia ke KLIA/KLIA2</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kelebihan Section -->
+    <section id="kelebihan" class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Kelebihan Servis</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-dark">Bercuti Dengan Ketenangan Minda</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-blue-50 text-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Sangat Jimat</h4>
+                    <p class="text-gray-600 leading-relaxed">Berbanding parking di dalam airport yang mahal, kami tawarkan harga yang sangat berbaloi untuk bajet anda.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-blue-50 text-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors"><i class="fa-solid fa-video"></i></div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Selamat & Terjamin</h4>
+                    <p class="text-gray-600 leading-relaxed">Kawasan berpagar, dilengkapi kamera CCTV 24 jam dan pengawal keselamatan yang meronda setiap masa.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-blue-50 text-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Shuttle 24 Jam</h4>
+                    <p class="text-gray-600 leading-relaxed">Penerbangan awal pagi atau lewat malam? MPV shuttle kami beroperasi 24/7.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-blue-50 text-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Mesra Pelanggan</h4>
+                    <p class="text-gray-600 leading-relaxed">Staf kami sedia membantu mengangkat bagasi anda dan memastikan kelancaran perjalanan anda ke terminal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Harga Section -->
+    <section id="harga" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Pakej & Harga</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-dark">Pilihan Parking Mampu Milik</h3>
+            </div>
+            <div class="flex flex-col md:flex-row justify-center items-center md:items-stretch gap-8 max-w-5xl mx-auto">
+                <div class="w-full md:w-1/2 bg-white rounded-3xl shadow-lg border border-gray-200 overflow-hidden flex flex-col hover:shadow-xl transition">
+                    <div class="p-8 text-center bg-gray-50 border-b border-gray-200">
+                        <h4 class="text-2xl font-bold text-dark mb-2">Parking Terbuka</h4>
+                        <p class="text-gray-500 mb-6">Pilihan paling jimat untuk jangka panjang</p>
+                        <div class="flex items-center justify-center">
+                            <span class="text-5xl font-extrabold text-dark">RM<span class="txtTerbukaNormal">8</span></span><span class="text-gray-500 font-medium ml-2">/ hari</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check-circle text-secondary mt-1"></i><span class="text-gray-700">Kawasan parkir terbuka yang luas</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check-circle text-secondary mt-1"></i><span class="text-gray-700">Pengawasan CCTV 24 jam</span></li>
+                        </ul>
+                        <a href="#tempahan" onclick="document.getElementById('typeTerbuka').click()" class="block w-full py-3 px-4 text-center text-primary font-semibold border-2 border-primary rounded-xl hover:bg-primary hover:text-white transition-colors">Pilih Pakej Ini</a>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 bg-white rounded-3xl shadow-2xl border-2 border-primary overflow-hidden flex flex-col relative transform md:-translate-y-4">
+                    <div class="absolute top-0 inset-x-0 bg-primary text-white text-center py-1.5 text-sm font-bold uppercase tracking-wider">Paling Laris 🔥</div>
+                    <div class="p-8 text-center bg-blue-50 border-b border-blue-100 pt-12">
+                        <h4 class="text-2xl font-bold text-dark mb-2">Parking Berbumbung</h4>
+                        <p class="text-gray-500 mb-6">Perlindungan cuaca dari hujan & panas</p>
+                        <div class="flex items-center justify-center">
+                            <span class="text-5xl font-extrabold text-primary">RM<span class="txtBerbumbungNormal">11</span></span><span class="text-gray-500 font-medium ml-2">/ hari</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check-circle text-primary mt-1"></i><span class="text-gray-700 font-medium">Tempat letak kereta berbumbung penuh</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check-circle text-primary mt-1"></i><span class="text-gray-700">Sesuai untuk penjagaan cat kereta</span></li>
+                        </ul>
+                        <a href="#tempahan" onclick="document.getElementById('typeBerbumbung').click()" class="block w-full py-4 px-4 text-center bg-primary text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 transition-colors">Tempah Sekarang</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 text-center text-gray-500 text-sm">*Diskaun istimewa (RM<span class="txtTerbukaPromo">7</span> &amp; RM<span class="txtBerbumbungPromo">10</span>/hari) untuk tempahan melebihi 6 hari.</div>
+        </div>
+    </section>
+
+    <!-- Cara Tempahan Section -->
+    <section id="cara-tempah" class="py-20 bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-blue-400 font-bold tracking-wide uppercase text-sm mb-2">Langkah Mudah</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">Cara Tempahan & Proses</h3>
+                <p class="mt-4 text-gray-400 text-lg">Proses yang ringkas dan pantas, khas untuk menjimatkan masa anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Line connecting steps (Desktop only) -->
+                <div class="hidden md:block absolute top-12 left-1/8 right-1/8 h-0.5 bg-gray-700 w-3/4 mx-auto z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-full bg-blue-900 border-4 border-dark flex items-center justify-center text-3xl text-blue-300 mb-6 shadow-lg">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">1. Isi Borang Online</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Masukkan tarikh, masa, dan butiran kereta anda dalam borang di bawah untuk semak harga & kekosongan.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col items-center text-center mt-8 md:mt-0">
+                    <div class="w-24 h-24 rounded-full bg-blue-900 border-4 border-dark flex items-center justify-center text-3xl text-blue-300 mb-6 shadow-lg">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">2. Letak Kenderaan</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Pandu terus ke fasiliti parking kami di hari penerbangan anda.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col items-center text-center mt-8 md:mt-0">
+                    <div class="w-24 h-24 rounded-full bg-blue-900 border-4 border-dark flex items-center justify-center text-3xl text-blue-300 mb-6 shadow-lg">
+                        <i class="fa-solid fa-van-shuttle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">3. Naik Shuttle</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Pemandu kami akan hantar anda dan bagasi terus ke pintu pelepasan KLIA 1 atau KLIA 2.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 flex flex-col items-center text-center mt-8 md:mt-0">
+                    <div class="w-24 h-24 rounded-full bg-blue-900 border-4 border-dark flex items-center justify-center text-3xl text-blue-300 mb-6 shadow-lg">
+                        <i class="fa-solid fa-plane-arrival"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">4. Ambil Kereta</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Apabila pulang, hubungi kami sebaik tiba. MPV shuttle sedia menjemput anda kembali ke kereta.</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="#tempahan" class="inline-flex items-center gap-2 bg-white text-dark px-8 py-4 rounded-full font-bold shadow-lg hover:bg-gray-100 transition transform hover:scale-105">
+                    Mula Isi Borang <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAHAGIAN BORANG TEMPAHAN -->
+    <section id="tempahan" class="py-20 bg-blue-50 border-t border-b border-blue-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-10">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Tempahan Rasmi</h2>
+                <h3 class="text-3xl font-extrabold text-dark">Lengkapkan Butiran Anda</h3>
+                <p class="mt-3 text-gray-600">Sistem akan menyemak kekosongan dan mengira harga secara automatik. Tiada pembayaran diperlukan di borang ini.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200">
+                <!-- Header Borang -->
+                <div class="bg-primary px-8 py-6 text-white text-center">
+                    <h4 class="text-2xl font-bold tracking-tight">Butiran Tempahan</h4>
+                </div>
+
+                <div class="p-6 md:p-10">
+                    <form id="bookingForm" onsubmit="handleForm(event)">
+                        
+                        <!-- 1. TARIKH -->
+                        <div class="mb-8">
+                            <h5 class="text-lg font-bold text-dark border-b pb-2 mb-4"><i class="fa-solid fa-calendar-days text-primary mr-2"></i> 1. Pilih Tarikh</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="label-text">Tarikh Masuk Parking</label>
+                                    <input type="date" id="checkIn" name="checkIn" class="input-field" required onchange="calculatePrice()">
+                                </div>
+                                <div>
+                                    <label class="label-text">Tarikh Keluar Parking</label>
+                                    <input type="date" id="checkOut" name="checkOut" class="input-field" required onchange="calculatePrice()">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. JENIS PARKING -->
+                        <div class="mb-8">
+                            <h5 class="text-lg font-bold text-dark border-b pb-2 mb-4"><i class="fa-solid fa-car text-primary mr-2"></i> 2. Jenis Parking & Kenderaan</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <!-- Terbuka Radio Card -->
+                                <div class="relative">
+                                    <input type="radio" name="parkingType" id="typeTerbuka" value="Terbuka" class="peer hidden" required onchange="recheckPromoAndCalculate()">
+                                    <label for="typeTerbuka" class="block bg-white border-2 border-gray-200 rounded-xl cursor-pointer transition-all hover:bg-gray-50 peer-checked:border-primary peer-checked:bg-blue-50 peer-checked:shadow-md overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1590674899484-13da0d1b58f5?auto=format&fit=crop&w=500&q=80" alt="Terbuka" class="w-full h-32 object-cover">
+                                        <div class="p-4 text-center">
+                                            <h6 class="font-bold text-dark">Terbuka</h6>
+                                            <p class="text-sm text-gray-500 mt-1">Bermula RM<span class="txtTerbukaPromo">7</span>/hari</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <!-- Berbumbung Radio Card -->
+                                <div class="relative">
+                                    <input type="radio" name="parkingType" id="typeBerbumbung" value="Berbumbung" class="peer hidden" required onchange="recheckPromoAndCalculate()">
+                                    <label for="typeBerbumbung" class="block bg-white border-2 border-gray-200 rounded-xl cursor-pointer transition-all hover:bg-gray-50 peer-checked:border-primary peer-checked:bg-blue-50 peer-checked:shadow-md overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1604357209793-fca5dca89f5c?auto=format&fit=crop&w=500&q=80" alt="Berbumbung" class="w-full h-32 object-cover">
+                                        <div class="p-4 text-center">
+                                            <h6 class="font-bold text-dark">Berbumbung</h6>
+                                            <p class="text-sm text-gray-500 mt-1">Bermula RM<span class="txtBerbumbungPromo">10</span>/hari</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <label class="label-text">Jumlah Kereta</label>
+                                    <select name="carAmount" id="carAmount" class="input-field" onchange="calculatePrice()" required>
+                                        <option value="1">1 Kereta</option>
+                                        <option value="2">2 Kereta</option>
+                                        <option value="3">3 Kereta</option>
+                                        <option value="4">4 Kereta</option>
+                                    </select>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="label-text">No. Plat Kenderaan</label>
+                                    <input type="text" name="plateNo" class="input-field uppercase" required placeholder="Contoh: VBE1234, JRY987">
+                                    <p class="text-xs text-gray-500 mt-1.5 font-medium"><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>Sila asingkan dengan koma (,) jika lebih 1 kereta.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Mesej Kekosongan -->
+                            <div id="availabilityMsg" class="mt-4 p-4 rounded-xl bg-gray-100 text-center text-sm font-semibold text-gray-600 transition-all">
+                                Sila pilih tarikh dan jenis parking untuk menyemak kekosongan secara automatik.
+                            </div>
+                        </div>
+
+                        <!-- 3. WAKTU & SERVIS SHUTTLE -->
+                        <div class="mb-8">
+                            <h5 class="text-lg font-bold text-dark border-b pb-2 mb-4">
+                                <i class="fa-solid fa-van-shuttle text-primary mr-2"></i> 3. Waktu Parking & Servis Shuttle
+                            </h5>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="label-text">Servis Shuttle Pergi (Drop-off)</label>
+                                    <select id="terminalGo" name="terminalGo" class="input-field" onchange="handleTerminalChange('go')" required>
+                                        <option value="" disabled selected>-- Pilih Keperluan Shuttle Pergi --</option>
+                                        <option value="Tidak Perlu">Tidak Perlu Shuttle (Sendiri)</option>
+                                        <option value="KLIA 1">Perlu Shuttle ke KLIA 1</option>
+                                        <option value="KLIA 2">Perlu Shuttle ke KLIA 2</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="label-text">Servis Shuttle Balik (Pick-up)</label>
+                                    <select id="terminalReturn" name="terminalReturn" class="input-field" onchange="handleTerminalChange('return')" required>
+                                        <option value="" disabled selected>-- Pilih Keperluan Shuttle Balik --</option>
+                                        <option value="Tidak Perlu">Tidak Perlu Shuttle (Sendiri)</option>
+                                        <option value="KLIA 1">Perlu Shuttle dari KLIA 1</option>
+                                        <option value="KLIA 2">Perlu Shuttle dari KLIA 2</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <div>
+                                    <label class="label-text">Waktu Masuk Parking <span class="text-red-500">*</span></label>
+                                    <input type="time" id="shuttleGoTime" name="shuttleGoTime" class="input-field" required onchange="calculatePrice()">
+                                </div>
+                                <div>
+                                    <label class="label-text">Anggaran Waktu Balik <span class="text-red-500">*</span></label>
+                                    <input type="time" id="shuttleReturnTime" name="shuttleReturnTime" class="input-field" required onchange="calculatePrice()">
+                                </div>
+                                <div>
+                                    <label class="label-text">Jumlah Bagasi</label>
+                                    <input type="number" name="luggage" class="input-field" min="0" value="0" required>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                                <div>
+                                    <label class="label-text">Dewasa</label>
+                                    <input type="number" name="adults" class="input-field" min="1" value="1" required>
+                                </div>
+                                <div>
+                                    <label class="label-text">Kanak-kanak</label>
+                                    <input type="number" name="kids" class="input-field" min="0" value="0" required>
+                                </div>
+                                <div>
+                                    <label class="label-text">MPV Pergi</label>
+                                    <input type="number" id="numVansGo" name="numVansGo" class="input-field" min="0" value="0" oninput="recheckPromoAndCalculate()" required>
+                                </div>
+                                <div>
+                                    <label class="label-text">MPV Balik</label>
+                                    <input type="number" id="numVansReturn" name="numVansReturn" class="input-field" min="0" value="0" oninput="recheckPromoAndCalculate()" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. BUTIRAN PERIBADI -->
+                        <div class="mb-8">
+                            <h5 class="text-lg font-bold text-dark border-b pb-2 mb-4"><i class="fa-solid fa-user text-primary mr-2"></i> 4. Butiran Anda</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                                <div>
+                                    <label class="label-text">Nama Penuh</label>
+                                    <input type="text" name="name" class="input-field" required placeholder="Cth: Ahmad Albab">
+                                </div>
+                                <div>
+                                    <label class="label-text">Nombor WhatsApp</label>
+                                    <input type="tel" name="phone" class="input-field" required placeholder="0123456789">
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label class="label-text">Alamat E-mel</label>
+                                <input type="email" name="email" class="input-field" required placeholder="anda@email.com">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                                <div>
+                                    <label class="label-text">No. Penerbangan Pergi (Optional)</label>
+                                    <input type="text" name="flightNoGo" class="input-field uppercase" placeholder="Cth: MH1234">
+                                </div>
+                                <div>
+                                    <label class="label-text">No. Penerbangan Balik (Optional)</label>
+                                    <input type="text" name="flightNoReturn" class="input-field uppercase" placeholder="Cth: AK5678">
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-6 mt-[-10px]"><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i> Optional: Membantu kami memantau jadual penerbangan anda.</p>
+                            
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 mt-4">
+                                <label class="label-text">Kod Promo (Jika Ada)</label>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <input type="text" class="input-field uppercase flex-grow" id="promoInput" placeholder="Masukkan kod">
+                                    <button type="button" id="btnApplyPromo" onclick="checkPromo()" class="bg-gray-800 text-white font-bold px-6 py-3 rounded-xl hover:bg-gray-900 transition flex-shrink-0">Tebus Kod</button>
+                                </div>
+                                <p id="promoMessage" class="mt-2 text-sm font-bold"></p>
+                            </div>
+                        </div>
+
+                        <!-- BOX HARGA KESELURUHAN -->
+                        <div class="bg-gradient-to-br from-green-600 to-green-800 rounded-2xl p-6 text-white shadow-lg mb-8">
+                            <div class="text-center mb-4 border-b border-green-500/50 pb-4">
+                                <p class="text-green-100 font-medium mb-1">Anggaran Jumlah Perlu Dibayar</p>
+                                <div class="text-4xl md:text-5xl font-extrabold tracking-tight">RM <span id="totalPrice">0</span></div>
+                                <p id="dayCount" class="text-green-200 text-sm mt-2 font-medium bg-black/10 inline-block px-3 py-1 rounded-full">0 Hari</p>
+                            </div>
+                            
+                            <div class="space-y-2 text-sm font-medium opacity-90 px-2 md:px-8">
+                                <div class="flex justify-between">
+                                    <span>🚗 Caj Parking:</span>
+                                    <span>RM <span id="displayParkingCost">0</span></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>🚐 Shuttle Pergi:</span>
+                                    <span>RM <span id="displayShuttleGo">0</span></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>🚐 Shuttle Balik:</span>
+                                    <span>RM <span id="displayShuttleReturn">0</span></span>
+                                </div>
+                                <div class="flex justify-between text-yellow-300 font-bold" id="discountRow" style="display: none;">
+                                    <span>🎁 Diskaun Promo:</span>
+                                    <span>- RM <span id="displayDiscount">0</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INPUT TERSEMBUNYI -->
+                        <input type="hidden" name="promoCodeUsed" id="hiddenPromoCode" value="">
+                        <input type="hidden" name="totalDays" id="hiddenTotalDays" value="0">
+                        <input type="hidden" name="totalRM" id="hiddenTotalRM" value="0">
+                        <input type="hidden" name="discountAmount" id="hiddenDiscountAmount" value="0">
+                        <input type="hidden" name="discountParking" id="hiddenDiscountParking" value="0">
+                        <input type="hidden" name="discountShuttleGo" id="hiddenDiscountShuttleGo" value="0">
+                        <input type="hidden" name="discountShuttleReturn" id="hiddenDiscountShuttleReturn" value="0">
+                        
+                        <button type="submit" id="btn" class="w-full bg-primary hover:bg-blue-800 text-white font-bold text-lg py-5 rounded-xl shadow-xl transition transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none" disabled>
+                            <i class="fa-brands fa-whatsapp text-xl mr-2"></i> Sahkan Tempahan
+                        </button>
+                        <p class="text-center text-xs text-gray-500 mt-4"><i class="fa-solid fa-lock mr-1"></i> Data anda selamat. Tiada bayaran pendahuluan diperlukan.</p>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Section -->
+    <section id="testimoni" class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Review Pelanggan</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-dark">Apa Kata Mereka Yang Pernah Guna?</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Sangat mudah dan efisien! Tak perlu risau nak cari parking lama-lama dalam airport. Harga jauh lebih murah. MPV shuttle pun cepat sampai lepas call."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-primary font-bold text-lg">AZ</div>
+                        <div>
+                            <h5 class="font-bold text-dark">Ahmad Zaki</h5>
+                            <p class="text-xs text-gray-500">Bercuti ke Sabah</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Selalu guna khidmat dorang bila travel atas urusan kerja. Tempat berbumbung selamat, kereta tak berhabuk. Recommended untuk yang nak jimat duit travel."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-bold text-lg">NR</div>
+                        <div>
+                            <h5 class="font-bold text-dark">Nurul Huda</h5>
+                            <p class="text-xs text-gray-500">Trip Bisnes Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Staf sangat peramah dan tolong angkat beg berat masuk dalam MPV. Jarak ke KLIA tak sampai 10 minit. Memang akan repeat lagi lepas ni!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-700 font-bold text-lg">KS</div>
+                        <div>
+                            <h5 class="font-bold text-dark">Kamal Salleh</h5>
+                            <p class="text-xs text-gray-500">Bercuti bersama keluarga</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOKASI SECTION -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Lokasi Strategik</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-dark mb-4">Kami Mempunyai 2 Lot Parking Berhampiran KLIA</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Fasiliti parking kami terletak di kawasan perindustrian/komersial selamat berdekatan kawasan Banting, memberikan akses pantas 10-15 minit ke KLIA 1 dan KLIA 2.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- Cawangan 1 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                    <h4 class="text-2xl font-bold text-primary mb-6 border-b border-gray-200 pb-4">
+                        <i class="fa-solid fa-map-location-dot mr-2"></i> Lot A
+                    </h4>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 w-10 h-10 rounded-full flex justify-center items-center flex-shrink-0 text-primary">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-dark">Alamat Penuh (Waze / Google Maps)</h5>
+                                <p class="text-gray-600 text-sm mt-1">Lot 22, Lorong Melati, Bukit Changgang, 42700 Banting, Selangor.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 w-10 h-10 rounded-full flex justify-center items-center flex-shrink-0 text-primary">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-dark">Waktu Operasi</h5>
+                                <p class="text-gray-600 text-sm mt-1">Buka 24 Jam Sehari, 7 Hari Seminggu (Termasuk Cuti Umum). Waktu Tutup Operasi Solat Jumaat 12:00 PM - 2.00 PM.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full h-[300px] rounded-2xl overflow-hidden shadow-inner border border-gray-200 bg-gray-200">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2363.514410516311!2d101.65312923871775!3d2.808697078280948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMsKwNDgnMzEuMyJOIDEwMcKwMzknMTUuOSJF!5e1!3m2!1sen!2smy!4v1787183077750!5m2!1sen!2smy" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Cawangan 2 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-md transition">
+                    <h4 class="text-2xl font-bold text-primary mb-6 border-b border-gray-200 pb-4">
+                        <i class="fa-solid fa-map-location-dot mr-2"></i> Lot B
+                    </h4>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 w-10 h-10 rounded-full flex justify-center items-center flex-shrink-0 text-primary">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-dark">Alamat Penuh (Waze / Google Maps)</h5>
+                                <p class="text-gray-600 text-sm mt-1">Lorong Bunga Raya 5, Rancangan Tanah Belia Bukit Changgang, 42700 Banting, Selangor.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-100 w-10 h-10 rounded-full flex justify-center items-center flex-shrink-0 text-primary">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-dark">Waktu Operasi</h5>
+                                <p class="text-gray-600 text-sm mt-1">Buka 24 Jam Sehari, 7 Hari Seminggu (Termasuk Cuti Umum). Waktu Tutup Operasi Solat Jumaat 12:00 PM - 2.00 PM.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full h-[300px] rounded-2xl overflow-hidden shadow-inner border border-gray-200 bg-gray-200">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3606.258140066219!2d101.65619067496982!3d2.8029554971739814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMsKwNDgnMTAuNiJOIDEwMcKwMzknMzEuNiJF!5e1!3m2!1sen!2smy!4v1787190921634!5m2!1sen!2smy" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Soalan Lazim</h2>
+                <h3 class="text-3xl font-extrabold text-dark">Ada Pertanyaan? Kami Sedia Membantu</h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="accordion-item bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-gray-50 transition">
+                        <span class="font-bold text-dark text-lg">Adakah perlu membuat tempahan awal?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content px-6 text-gray-600 bg-white">
+                        <p>Ya, kami sangat menggalakkan anda membuat tempahan melalui borang di atas sekurang-kurangnya 24 jam sebelum penerbangan, terutamanya semasa musim cuti sekolah untuk menjamin kekosongan petak parking.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="accordion-item bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-gray-50 transition">
+                        <span class="font-bold text-dark text-lg">Adakah saya perlu tinggalkan kunci kereta?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content px-6 text-gray-600 bg-white">
+                        <p>Ya. Anda digalakkan memberikan kunci kepada kami untuk tujuan keselamatan seperti jika keadaan lot parking terlalu padat pada waktu kemuncak bagi tujuan susunan. Kami jamin keselamatan kenderaan anda 100%.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="accordion-item bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-gray-50 transition">
+                        <span class="font-bold text-dark text-lg">Bagaimana nak hubungi shuttle bila saya pulang?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                    </button>
+                    <div class="accordion-content px-6 text-gray-600 bg-white">
+                        <p>Sangat mudah. Selepas anda mendarat dan selesai mengambil bagasi, WhatsApp atau telefon nombor hotline kami. MPV kami akan tiba di pintu ketibaan (Arrival Hall) dalam masa 10-15 minit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TERMA DAN SYARAT SECTION -->
+    <section id="terma" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Polisi Syarikat</h2>
+                <h3 class="text-3xl font-extrabold text-dark">Terma & Syarat</h3>
+            </div>
+            <div class="bg-gray-50 rounded-2xl p-6 md:p-8 border border-gray-200 text-gray-700 space-y-5 text-sm md:text-base leading-relaxed shadow-sm">
+                <p><strong>1. Keselamatan & Tanggungjawab:</strong> Kenderaan pelanggan akan ditempatkan di kawasan yang dilengkapi CCTV dan pemantauan keselamatan. Walau bagaimanapun, semua barang di dalam kenderaan adalah di bawah tanggungjawab pemilik. Pihak syarikat tidak bertanggungjawab terhadap sebarang kehilangan, kecurian, atau kerosakan akibat bencana alam (seperti banjir, cuaca buruk).</p>
+                <p><strong>2. Perkhidmatan Shuttle:</strong> Pelanggan dinasihatkan untuk tiba di tempat letak kereta sekurang-kurangnya 3 hingga 4 jam sebelum waktu berlepas penerbangan anda. Pihak kami tidak akan bertanggungjawab ke atas sebarang kelewatan atau penerbangan yang terlepas berpunca daripada kesesakan lalu lintas, halangan jalan raya, atau faktor-faktor luar jangka yang lain.</p>
+                <p><strong>3. Barang Berharga:</strong> Sila pastikan tiada barang berharga (seperti komputer riba, wang tunai, telefon bimbit, barang kemas) ditinggalkan di dalam kenderaan anda. Pihak syarikat tidak akan menanggung sebarang tuntutan kerugian jika berlaku kehilangan barangan tersebut.</p>
+                <p><strong>4. Pembatalan & Pemulangan Wang:</strong> Sebarang notis pembatalan tempahan mesti dimaklumkan kepada pihak kami sekurang-kurangnya 24 jam sebelum tarikh dan waktu <em>check-in</em>. Pemulangan wang (jika terpakai) adalah tertakluk sepenuhnya kepada budi bicara pihak pengurusan dan mungkin dikenakan caj pentadbiran pengurusan.</p>
+                <p><strong>5. Hak Pengurusan:</strong> Pihak pengurusan mempunyai hak mutlak untuk memindahkan atau mengalihkan kenderaan anda di dalam kawasan fasiliti sekiranya berlaku kecemasan, atau bagi tujuan melancarkan pergerakan kenderaan lain (terutamanya jika kunci ditinggalkan bersama kami).</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-plane-departure text-blue-500 text-2xl"></i>
+                        <span class="font-bold text-2xl text-white tracking-tight">Parking Murah<span class="text-blue-500">KLIA</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed pr-4">
+                        Penyedia perkhidmatan parking luar lapangan terbang pilihan utama bagi pengembara di KLIA 1 & KLIA 2.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Pautan Pantas</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#kelebihan" class="text-gray-400 hover:text-white transition text-sm">Kelebihan Servis</a></li>
+                        <li><a href="#harga" class="text-gray-400 hover:text-white transition text-sm">Harga</a></li>
+                        <li><a href="#cara-tempah" class="text-gray-400 hover:text-white transition text-sm">Cara Tempah</a></li>
+                        <li><a href="#testimoni" class="text-gray-400 hover:text-white transition text-sm">Testimoni</a></li>
+                        <li><a href="#faq" class="text-gray-400 hover:text-white transition text-sm">FAQ</a></li>
+                        <li><a href="#tempahan" class="text-gray-400 hover:text-white transition text-sm">Tempahan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Hubungi Kami</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-phone text-blue-500 mt-1"></i><a href="tel:+60176380860" class="text-gray-400 hover:text-white transition text-sm">+60 17-638 0860</a></li>
+                        <li class="flex items-start gap-3"><i class="fa-brands fa-whatsapp text-green-500 mt-1"></i><a href="https://api.whatsapp.com/send?phone=60176380860" class="text-gray-400 hover:text-white transition text-sm">WhatsApp Chat</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">&copy; <span id="year"></span> Parking MurahKLIA Services. Hak Cipta Terpelihara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#tempahan" class="whatsapp-float">
+        <i class="fa-solid fa-calendar-check text-2xl"></i>
+        <span class="hidden sm:inline">Tempah Slot</span>
+    </a>
+
+    <script>
+        // ----------------------------------------------------
+        // 1. TETAPAN API GOOGLE APPS SCRIPT (TUKAR URL DI SINI)
+        // ----------------------------------------------------
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyFdZV-4Ohpc2-IFz_K5U5YJa9if25iUY_EOp75nbDrodsrl_CLTLdO3RD4IugWIbrs/exec';
+
+        // Nilai lalai (akan dikemas kini automatik dari Google Sheets tab Settings)
+        let hargaSiang = 30;
+        let hargaMalam = 35;
+        let hargaTerbukaNormal = 8;
+        let hargaTerbukaPromo = 7;
+        let hargaBerbumbungNormal = 11;
+        let hargaBerbumbungPromo = 10;
+        let promoList = [];
+        
+        let activeDiscount = 0;
+        let appliedPromoName = "";
+        let availabilityRequestId = 0;
+
+        async function loadSettings() {
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=getSettings`);
+                const data = await res.json();
+
+                hargaSiang = data.priceDay;
+                hargaMalam = data.priceNight;
+                hargaTerbukaNormal = data.terbukaNormal;
+                hargaTerbukaPromo = data.terbukaPromo;
+                hargaBerbumbungNormal = data.berbumbungNormal;
+                hargaBerbumbungPromo = data.berbumbungPromo;
+                promoList = data.promoList || [];
+
+                document.querySelectorAll('.txtTerbukaNormal').forEach(el => el.textContent = hargaTerbukaNormal);
+                document.querySelectorAll('.txtTerbukaPromo').forEach(el => el.textContent = hargaTerbukaPromo);
+                document.querySelectorAll('.txtBerbumbungNormal').forEach(el => el.textContent = hargaBerbumbungNormal);
+                document.querySelectorAll('.txtBerbumbungPromo').forEach(el => el.textContent = hargaBerbumbungPromo);
+
+                if (document.getElementById('checkIn').value && document.getElementById('checkOut').value) {
+                    calculatePrice();
+                }
+            } catch (err) {
+                console.error("Gagal muat turun tetapan harga:", err);
+            }
+        }
+
+        // ----------------------------------------------------
+        // 2. LOGIK UI LANDING PAGE
+        // ----------------------------------------------------
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            
+            btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+            mobileLinks.forEach(link => { link.addEventListener('click', () => { menu.classList.add('hidden'); }); });
+
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) navbar.classList.add('shadow-md');
+                else navbar.classList.remove('shadow-md');
+            });
+
+            // Logik FAQ (Accordion)
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const activeItems = document.querySelectorAll('.accordion-item.active');
+                    
+                    activeItems.forEach(activeItem => {
+                        if (activeItem !== item) {
+                            activeItem.classList.remove('active');
+                        }
+                    });
+                    
+                    item.classList.toggle('active');
+                });
+            });
+
+            // Tetapkan Tarikh Minimum ke hari ini (Malaysia GMT+8)
+            const today = new Date();
+            today.setHours(today.getHours() + 8);
+            const todayString = today.toISOString().split('T')[0];
+            
+            const checkInEl = document.getElementById('checkIn');
+            const checkOutEl = document.getElementById('checkOut');
+            checkInEl.setAttribute('min', todayString);
+            
+            checkInEl.addEventListener('change', function() {
+                checkOutEl.setAttribute('min', this.value);
+                if (checkOutEl.value && checkOutEl.value < this.value) {
+                    checkOutEl.value = this.value;
+                }
+            });
+
+            // Muat turun harga & promo terkini dari Google Sheets
+            loadSettings();
+        });
+
+        // ----------------------------------------------------
+        // 3. LOGIK PENGIRAAN BORANG TEMPAHAN
+        // ----------------------------------------------------
+        function getShuttlePrice(terminal, timeStr) {
+            if (!terminal || terminal === "Tidak Perlu") return 0;
+            if (!timeStr) return hargaSiang;
+            const hour = parseInt(timeStr.split(':')[0], 10);
+            if (hour >= 0 && hour < 7) return hargaMalam;
+            return hargaSiang;
+        }
+
+        function checkPromo() {
+            const inputCode = document.getElementById('promoInput').value.trim().toUpperCase();
+            const msg = document.getElementById('promoMessage');
+            const discountRow = document.getElementById('discountRow');
+            
+            const typeOption = document.querySelector('input[name="parkingType"]:checked');
+            const parkingType = typeOption ? typeOption.value : null;
+
+            const terminalGo = document.getElementById('terminalGo').value;
+            const terminalReturn = document.getElementById('terminalReturn').value;
+            const numVansGo = parseInt(document.getElementById('numVansGo').value, 10) || 0;
+            const numVansReturn = parseInt(document.getElementById('numVansReturn').value, 10) || 0;
+
+            const hasShuttleGo = (terminalGo !== "" && terminalGo !== "Tidak Perlu" && numVansGo > 0);
+            const hasShuttleReturn = (terminalReturn !== "" && terminalReturn !== "Tidak Perlu" && numVansReturn > 0);
+
+            if (!inputCode) {
+                msg.innerText = "";
+                activeDiscount = 0;
+                appliedPromoName = "";
+                discountRow.style.display = 'none';
+                
+                document.getElementById('hiddenPromoCode').value = "";
+                document.getElementById('hiddenDiscountParking').value = 0;
+                document.getElementById('hiddenDiscountShuttleGo').value = 0;
+                document.getElementById('hiddenDiscountShuttleReturn').value = 0;
+                
+                calculatePrice();
+                return;
+            }
+
+            let foundPromo = null;
+            try {
+                let list = typeof promoList === 'string' ? JSON.parse(promoList) : promoList;
+                if (Array.isArray(list)) { foundPromo = list.find(p => p.code === inputCode); }
+            } catch (e) { console.error("Ralat pada data promo:", e); }
+
+            const now = new Date().getTime();
+            let errorMsg = "";
+
+            if (!foundPromo) {
+                errorMsg = "❌ Promo Code tidak sah.";
+            } else if (now > foundPromo.expiry) {
+                errorMsg = "❌ Promo Code ini telah LUPUT (Expired).";
+            } else {
+                if (foundPromo.reqParking !== "Semua" && foundPromo.reqParking !== parkingType) {
+                    errorMsg = `❌ Kod promo ini hanya sah untuk Parking ${foundPromo.reqParking} sahaja.`;
+                } else if (foundPromo.reqShuttleGo === "YA" && !hasShuttleGo) {
+                    errorMsg = "❌ Kod promo ini mewajibkan anda mengambil perkhidmatan Shuttle Pergi.";
+                } else if (foundPromo.reqShuttleReturn === "YA" && !hasShuttleReturn) {
+                    errorMsg = "❌ Kod promo ini mewajibkan anda mengambil perkhidmatan Shuttle Balik.";
+                }
+            }
+
+            if (errorMsg !== "") {
+                msg.innerText = errorMsg;
+                msg.className = "mt-2 text-sm font-bold text-red-600";
+                activeDiscount = 0;
+                appliedPromoName = "";
+                discountRow.style.display = 'none';
+                
+                document.getElementById('hiddenDiscountParking').value = 0;
+                document.getElementById('hiddenDiscountShuttleGo').value = 0;
+                document.getElementById('hiddenDiscountShuttleReturn').value = 0;
+            } else {
+                let pDiscount = foundPromo.discount || 0;
+                let sgDiscount = hasShuttleGo ? (foundPromo.discountShuttleGo || 0) : 0;
+                let srDiscount = hasShuttleReturn ? (foundPromo.discountShuttleReturn || 0) : 0;
+                
+                let totalPromoDiscount = pDiscount + sgDiscount + srDiscount;
+
+                msg.innerText = `✅ Promo Code diterima! Total Diskaun RM${totalPromoDiscount}.`;
+                msg.className = "mt-2 text-sm font-bold text-green-600";
+                
+                activeDiscount = totalPromoDiscount;
+                appliedPromoName = foundPromo.code || inputCode;
+                discountRow.style.display = 'flex';
+                
+                document.getElementById('hiddenDiscountParking').value = pDiscount;
+                document.getElementById('hiddenDiscountShuttleGo').value = sgDiscount;
+                document.getElementById('hiddenDiscountShuttleReturn').value = srDiscount;
+            }
+
+            document.getElementById('hiddenPromoCode').value = appliedPromoName;
+            calculatePrice();
+        }
+
+        // Auto-reset promo jika dikosongkan
+        document.getElementById('promoInput').addEventListener('input', function() {
+            if (this.value.trim() === "") checkPromo();
+        });
+
+        function handleTerminalChange(direction) {
+            if (direction === 'go') {
+                const term = document.getElementById('terminalGo').value;
+                const vanInput = document.getElementById('numVansGo');
+                if (term === "Tidak Perlu") {
+                    vanInput.value = 0;
+                } else if (parseInt(vanInput.value, 10) === 0 || vanInput.value === "") {
+                    vanInput.value = 1;
+                }
+            } else {
+                const term = document.getElementById('terminalReturn').value;
+                const vanInput = document.getElementById('numVansReturn');
+                if (term === "Tidak Perlu") {
+                    vanInput.value = 0;
+                } else if (parseInt(vanInput.value, 10) === 0 || vanInput.value === "") {
+                    vanInput.value = 1;
+                }
+            }
+            recheckPromoAndCalculate();
+        }
+
+        function recheckPromoAndCalculate() {
+            const promoInput = document.getElementById('promoInput').value.trim();
+            if (promoInput !== "") {
+                checkPromo();
+            } else {
+                calculatePrice();
+            }
+        }
+
+        function calculatePrice() {
+            const checkInVal = document.getElementById('checkIn').value;
+            const checkOutVal = document.getElementById('checkOut').value;
+            const checkIn = new Date(checkInVal);
+            const checkOut = new Date(checkOutVal);
+            const typeOption = document.querySelector('input[name="parkingType"]:checked');
+            const type = typeOption ? typeOption.value : null;
+            
+            const carAmount = parseInt(document.getElementById('carAmount').value, 10) || 1;
+            const terminalGo = document.getElementById('terminalGo').value;
+            const terminalReturn = document.getElementById('terminalReturn').value;
+            const goTime = document.getElementById('shuttleGoTime').value;
+            const returnTime = document.getElementById('shuttleReturnTime').value;
+
+            let numVansGo = parseInt(document.getElementById('numVansGo').value, 10) || 0;
+            let numVansReturn = parseInt(document.getElementById('numVansReturn').value, 10) || 0;
+
+            if (terminalGo === "Tidak Perlu") {
+                numVansGo = 0;
+                document.getElementById('numVansGo').value = 0;
+            }
+
+            if (terminalReturn === "Tidak Perlu") {
+                numVansReturn = 0;
+                document.getElementById('numVansReturn').value = 0;
+            }
+
+            const btn = document.getElementById('btn');
+            const msgBox = document.getElementById('availabilityMsg');
+
+            if (!checkInVal || !checkOutVal || isNaN(checkIn) || isNaN(checkOut) || checkOut < checkIn) {
+                document.getElementById('totalPrice').innerText = "0";
+                document.getElementById('dayCount').innerText = "Tarikh Tidak Sah";
+                btn.disabled = true;
+                return;
+            }
+
+            const diffTime = Math.abs(checkOut - checkIn);
+            let days = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+            // Grace period check-out (sebelum 2:00 AM)
+            if (returnTime && returnTime !== "Tidak Perlu") {
+                let hours = 0;
+                if (returnTime.toUpperCase().includes("AM") || returnTime.toUpperCase().includes("PM")) {
+                    const timeParts = returnTime.match(/(\d+):(\d+)\s*(AM|PM)/i);
+                    if (timeParts) {
+                        hours = parseInt(timeParts[1], 10);
+                        const ampm = timeParts[3].toUpperCase();
+                        if (ampm === "AM" && hours === 12) hours = 0;
+                        else if (ampm === "PM" && hours < 12) hours += 12;
+                    }
+                } else {
+                    hours = parseInt(returnTime.split(":")[0], 10);
+                }
+                if (hours === 0 || hours === 1) days = days - 1;
+            }
+            if (days < 1) days = 1;
+
+            let parkingCost = 0;
+            if (type === "Terbuka") {
+                parkingCost = (days >= 7 ? days * hargaTerbukaPromo : days * hargaTerbukaNormal) * carAmount;
+            } else if (type === "Berbumbung") {
+                parkingCost = (days >= 7 ? days * hargaBerbumbungPromo : days * hargaBerbumbungNormal) * carAmount;
+            }
+
+            const goRate = getShuttlePrice(terminalGo, goTime);
+            const returnRate = getShuttlePrice(terminalReturn, returnTime);
+            const shuttleCost = (goRate * numVansGo) + (returnRate * numVansReturn);
+
+            let total = parkingCost + shuttleCost - activeDiscount;
+            if (total < 0) total = 0;
+
+            document.getElementById('dayCount').innerText = `${days} Hari x ${carAmount} Kereta`;
+            document.getElementById('totalPrice').innerText = total;
+            document.getElementById('displayParkingCost').innerText = parkingCost;
+            document.getElementById('displayShuttleGo').innerText = (goRate * numVansGo);
+            document.getElementById('displayShuttleReturn').innerText = (returnRate * numVansReturn);
+            document.getElementById('displayDiscount').innerText = activeDiscount;
+            document.getElementById('hiddenTotalDays').value = days;
+            document.getElementById('hiddenTotalRM').value = total;
+            document.getElementById('hiddenDiscountAmount').value = activeDiscount;
+
+            // Semak kekosongan melalui API Apps Script
+            if (type) {
+                btn.disabled = true;
+                msgBox.className = "mt-4 p-4 rounded-xl text-center text-sm font-semibold transition-all bg-yellow-50 text-yellow-600 border border-yellow-200";
+                msgBox.innerHTML = `⏳ Menyemak kekosongan lot dari pangkalan data...`;
+
+                const currentReqId = ++availabilityRequestId;
+                const url = `${SCRIPT_URL}?action=checkAvailability&checkIn=${encodeURIComponent(checkInVal)}&checkOut=${encodeURIComponent(checkOutVal)}&parkingType=${encodeURIComponent(type)}`;
+
+                fetch(url)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (currentReqId !== availabilityRequestId) return; // Abaikan respon lama jika pilihan telah berubah
+                        const availableSlots = data.availableSlots;
+                        if (availableSlots >= carAmount) {
+                            msgBox.className = "mt-4 p-4 rounded-xl text-center text-sm font-semibold transition-all bg-green-50 text-green-700 border border-green-200";
+                            msgBox.innerHTML = `✅ Terdapat ${availableSlots} lot kosong! Sesuai untuk tempahan ini.`;
+                            btn.disabled = false;
+                        } else {
+                            msgBox.className = "mt-4 p-4 rounded-xl text-center text-sm font-semibold transition-all bg-red-50 text-red-600 border border-red-200";
+                            msgBox.innerHTML = `❌ Harap maaf, hanya tinggal ${availableSlots} lot. Tidak cukup untuk ${carAmount} kereta. Sila pilih jenis parking lain atau tukar tarikh.`;
+                            btn.disabled = true;
+                        }
+                    })
+                    .catch(() => {
+                        if (currentReqId !== availabilityRequestId) return;
+                        msgBox.className = "mt-4 p-4 rounded-xl text-center text-sm font-semibold transition-all bg-red-50 text-red-600 border border-red-200";
+                        msgBox.innerHTML = `⚠️ Gagal menyambung ke pelayan. Sila cuba sebentar lagi.`;
+                        btn.disabled = true;
+                    });
+            }
+        }
+
+        function handleForm(e) {
+            e.preventDefault();
+            const form = document.getElementById('bookingForm');
+            
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            const shuttleGoTime = document.getElementById('shuttleGoTime').value;
+            if (!shuttleGoTime) {
+                alert("Sila masukkan Waktu Masuk Parking anda.");
+                document.getElementById('shuttleGoTime').focus();
+                return;
+            }
+            
+            const shuttleReturnTime = document.getElementById('shuttleReturnTime').value;
+            if (!shuttleReturnTime) {
+                alert("Sila masukkan Anggaran Waktu Balik anda.");
+                document.getElementById('shuttleReturnTime').focus();
+                return;
+            }
+
+            const btn = document.getElementById('btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin mr-2'></i> MEMPROSES TEMPAHAN...";
+            btn.disabled = true;
+
+            const formData = Object.fromEntries(new FormData(form).entries());
+
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(formData)
+            })
+            .then(res => res.json())
+            .then(res => {
+                if (res.status === "success") {
+                    alert("Tempahan Berjaya Disimpan! Pihak kami akan menghubungi anda melalui WhatsApp sebentar lagi.");
+                    form.reset();
+                    activeDiscount = 0;
+                    appliedPromoName = "";
+                    document.getElementById('totalPrice').innerText = "0";
+                    document.getElementById('dayCount').innerText = "0 Hari";
+                    document.getElementById('displayParkingCost').innerText = "0";
+                    document.getElementById('displayShuttleGo').innerText = "0";
+                    document.getElementById('displayShuttleReturn').innerText = "0";
+                    document.getElementById('displayDiscount').innerText = "0";
+                    document.getElementById('discountRow').style.display = 'none';
+                    document.getElementById('promoMessage').innerText = "";
+                    document.getElementById('hiddenPromoCode').value = "";
+                    document.getElementById('hiddenDiscountParking').value = 0;
+                    document.getElementById('hiddenDiscountShuttleGo').value = 0;
+                    document.getElementById('hiddenDiscountShuttleReturn').value = 0;
+                    
+                    const msgBox = document.getElementById('availabilityMsg');
+                    msgBox.className = "mt-4 p-4 rounded-xl bg-gray-100 text-center text-sm font-semibold text-gray-600 transition-all";
+                    msgBox.innerText = "Sila pilih tarikh dan jenis parking untuk menyemak kekosongan secara automatik.";
+                    
+                    btn.innerHTML = originalText;
+                } else {
+                    throw new Error(res.message || "Ralat tidak diketahui.");
+                }
+            })
+            .catch(error => {
+                alert("RALAT PENYERAHAN: " + error.message);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
