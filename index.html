@@ -386,16 +386,13 @@
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div>
                                     <label class="label-text">Jumlah Kereta</label>
-                                    <select name="carAmount" id="carAmount" class="input-field" onchange="calculatePrice()" required>
-                                        <option value="1">1 Kereta</option>
-                                        <option value="2">2 Kereta</option>
-                                        <option value="3">3 Kereta</option>
-                                        <option value="4">4 Kereta</option>
-                                    </select>
+                                    <input type="number" name="carAmount" id="carAmount" class="input-field" min="1" max="20" step="1" value="1" required oninput="updatePlateCounter()" onchange="calculatePrice()">
                                 </div>
                                 <div class="md:col-span-2">
                                     <label class="label-text">No. Plat Kenderaan</label>
-                                    <input type="text" name="plateNo" class="input-field uppercase" required placeholder="Contoh: VBE1234, JRY987">
+                                    <input type="text" name="plateNo" class="input-field uppercase" required placeholder="Contoh: VBE1234, JRY987"
+                                    oninput="updatePlateCounter()">
+                                    <p id="plateCounter" class="text-xs font-semibold mt-1.5 text-gray-500"></p>
                                     <p class="text-xs text-gray-500 mt-1.5 font-medium"><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>Sila asingkan dengan koma (,) jika lebih 1 kereta.</p>
                                 </div>
                             </div>
@@ -824,6 +821,39 @@
         let appliedPromoName = "";
         let availabilityRequestId = 0;
 
+        const MAX_CARS = 20; // same as max in the HTML and MAX_CARS in Code.gs
+
+        function getCarAmount() {
+            const n = parseInt(document.getElementById('carAmount').value, 10);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function getPlates() {
+            return document.querySelector('[name="plateNo"]').value
+                .split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+        }
+
+        function normalizeMyPhone(raw) {
+            let d = String(raw || "").replace(/\D/g, "");
+            if (d.startsWith("00")) d = d.slice(2);
+            else if (d.startsWith("600")) d = "60" + d.slice(3);
+            else if (d.startsWith("0")) d = "60" + d.slice(1);
+            else if (d.startsWith("1") && (d.length === 9 || d.length === 10)) d = "60" + d;
+            return d;
+        }
+
+        function updatePlateCounter() {
+            const n = getCarAmount();
+            const plates = getPlates();
+            const el = document.getElementById('plateCounter');
+            if (!plates.length) { el.textContent = ""; return; }
+            const ok = n >= 1 && plates.length === n;
+            el.textContent = ok
+                ? `✅ ${plates.length} no. plat — tepat untuk ${n} kereta`
+                : `⚠️ ${plates.length} no. plat dimasukkan, tetapi anda tempah ${n} kereta`;
+            el.className = "text-xs font-semibold mt-1.5 " + (ok ? "text-green-600" : "text-red-600");
+        }
+
         async function loadSettings() {
             try {
                 const res = await fetch(`${SCRIPT_URL}?action=getSettings`);
@@ -1046,8 +1076,15 @@
             const checkOut = new Date(checkOutVal);
             const typeOption = document.querySelector('input[name="parkingType"]:checked');
             const type = typeOption ? typeOption.value : null;
+
+            const carAmount = getCarAmount();
+            if (carAmount < 1 || carAmount > MAX_CARS) {
+                document.getElementById('btn').disabled = true;
+                document.getElementById('availabilityMsg').className = "mt-4 p-4 rounded-xl text-center text-sm font-semibold bg-red-50 text-red-600 border border-red-200";
+                document.getElementById('availabilityMsg').innerHTML = `⚠️ Jumlah kereta mesti antara 1 hingga ${MAX_CARS}.`;
+                return;
+            }
             
-            const carAmount = parseInt(document.getElementById('carAmount').value, 10) || 1;
             const terminalGo = document.getElementById('terminalGo').value;
             const terminalReturn = document.getElementById('terminalReturn').value;
             const goTime = document.getElementById('shuttleGoTime').value;
@@ -1177,12 +1214,41 @@
                 return;
             }
 
+            // --- Semak jumlah kereta vs no. plat ---
+            const carAmount = getCarAmount();
+            const plates = getPlates();
+            if (carAmount < 1 || carAmount > MAX_CARS) {
+                alert(`Jumlah kereta mesti antara 1 hingga ${MAX_CARS}.`);
+                document.getElementById('carAmount').focus();
+                return;
+            }
+            if (plates.length !== carAmount) {
+                alert(`Anda tempah ${carAmount} kereta tetapi memasukkan ${plates.length} no. plat. Sila semak.`);
+                form.plateNo.focus();
+                return;
+            }
+            const plateKeys = plates.map(p => p.replace(/\s/g, '').toUpperCase());
+            if (new Set(plateKeys).size !== plateKeys.length) {
+                alert("Terdapat no. plat yang sama dimasukkan lebih daripada sekali.");
+                form.plateNo.focus();
+                return;
+            }
+
+            // --- Semak nombor telefon ---
+            const phone = normalizeMyPhone(form.phone.value);
+            if (!/^\d{10,15}$/.test(phone)) {
+                alert("Nombor telefon tidak sah. Contoh: 0123456789");
+                form.phone.focus();
+                return;
+            }
+
             const btn = document.getElementById('btn');
             const originalText = btn.innerHTML;
             btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin mr-2'></i> MEMPROSES TEMPAHAN...";
             btn.disabled = true;
 
             const formData = Object.fromEntries(new FormData(form).entries());
+            formData.phone = phone;
 
             fetch(SCRIPT_URL, {
                 method: "POST",
@@ -1194,6 +1260,7 @@
                 if (res.status === "success") {
                     alert("Tempahan Berjaya Disimpan! Pihak kami akan menghubungi anda melalui WhatsApp sebentar lagi.");
                     form.reset();
+                    updatePlateCounter();
                     activeDiscount = 0;
                     appliedPromoName = "";
                     document.getElementById('totalPrice').innerText = "0";
